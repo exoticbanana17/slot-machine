@@ -49,11 +49,11 @@
         <h2>Rules</h2>
         <ul>
             <li>Each slot shows a number: 1, 2, or 3 (equal chance).</li>
-            <li>All different (permutation of 1,2,3): Instant win.</li>
-            <li>All the same (111, 222, or 333): Roll a d20. Win if the roll is a multiple of 3 (3,6,9,12,15,18).</li>
+            <li>All the same (111, 222, or 333): Instant win.</li>
+            <li>All different (permutation of 1,2,3): Roll a d20. Win if the roll is a multiple of 3 (3,6,9,12,15,18).</li>
             <li>Any other combination (two the same, one different): Lose.</li>
         </ul>
-        <p>Odds of winning: Approximately 25.56% (exactly 23/90).</p>
+        <p>Odds of winning: Approximately 17.78% (exactly 8/45).</p>
     </div>
 
     <script>
@@ -99,15 +99,15 @@
             const allSame = (s1 === s2 && s2 === s3);
             const allDifferent = (s1 !== s2 && s2 !== s3 && s1 !== s3);
 
-            if (allDifferent) {
-                resultDiv.textContent = 'All different! Instant WIN!';
-            } else if (allSame) {
+            if (allSame) {
+                resultDiv.textContent = 'All same! Instant WIN!';
+            } else if (allDifferent) {
                 const d20 = rollD20();
                 const isMultiple = (d20 % 3 === 0);
                 if (isMultiple) {
-                    resultDiv.textContent = `All same (${s1}${s2}${s3})! Rolled ${d20} (multiple of 3) → WIN!`;
+                    resultDiv.textContent = `All different (${s1}${s2}${s3})! Rolled ${d20} (multiple of 3) → WIN!`;
                 } else {
-                    resultDiv.textContent = `All same (${s1}${s2}${s3})! Rolled ${d20} (not multiple of 3) → Lose`;
+                    resultDiv.textContent = `All different (${s1}${s2}${s3})! Rolled ${d20} (not multiple of 3) → Lose`;
                 }
             } else {
                 resultDiv.textContent = 'Two same, one different → Lose';
